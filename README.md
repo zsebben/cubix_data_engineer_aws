@@ -1,11 +1,12 @@
+# Project Overview
+## Chicago Taxi Trips & Weather | AWS ETL Data Pipeline
+The goal of this project is to build an AWS-based ETL pipeline that extracts Chicago taxi trip and hourly weather data, transforms the raw datasets into a star schema, and stores the processed fact and dimension tables as CSV files in Amazon S3.
 
-The goal of this project is to build an ETL pipeline on AWS that extracts Chicago taxi trip and hourly weather data,
-transforms it into an analysis-ready star schema, and loads it into Amazon S3. Daily trip fact files are linked to weather,
-company, payment type, date and community area dimensions, providing a structured and consistent basis for analysis.
+The data model consists of a taxi trip fact table and five dimensions: weather, company, payment type, date, and community area. Taxi trip records are stored in daily fact files, while hourly weather observations are stored in separate daily files.
 
-A Python notebook serves as the consumption layer of the pipeline. It reads the tables from S3 with boto3, combines the daily files,
-and joins the fact and dimension tables with pandas. The resulting dataset is used to explore trip patterns by weekday and hour,
-the largest taxi companies, the relationship between trip distance and tips, and the most common payment types. 
+A Python notebook serves as the data consumption and analytical layer of the pipeline. Using boto3, it retrieves the processed datasets from Amazon S3. Daily fact and weather files are consolidated into pandas DataFrames, then joined with the corresponding dimension tables to create a unified, analysis-ready dataset.
+
+The resulting dataset is used for exploratory data analysis and visualization, examining taxi trip volumes by weekday and hour, the most active taxi companies, the relationship between trip distance and tips, and the distribution of payment types.
 
 <img width="869" height="546" alt="image" src="https://github.com/user-attachments/assets/51c0cf25-1400-4c10-a24a-b37d30a1799c" />
 
